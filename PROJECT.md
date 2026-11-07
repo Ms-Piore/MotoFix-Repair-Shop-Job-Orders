@@ -25,6 +25,11 @@ To develop a job order system that tracks each repair from intake to release.
 **Main CRUD resources (minimum):** Job orders, Mechanics, Parts used  
 **Key feature beyond CRUD:** Job order total computed from parts and labor, with a status lookup by job order number
 
+## Who can do what
+
+Customers see only their own job orders and their status. Mechanics update job orders assigned to them and add parts
+used. Only the owner creates job orders, sets labor prices and assigns mechanics.
+
 ---
 
 ## Requirements for every IT304 system
