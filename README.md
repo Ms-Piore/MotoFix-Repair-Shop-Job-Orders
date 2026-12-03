@@ -4,24 +4,27 @@
 | **Developer:** | Kyla Jane Suyo Piore (BSIT-3D) |
 
 ### The problem in my own words
-A motorcycle repair shop manually handles about 15 service requests daily using paper logs, leading to lost repair records and miscommunication. Customers frequently ask for status updates because they cannot track their repair progress, while mechanics lack a structured system to check parts availability or document completed work. MotoFix centralizes service booking, repair tracking, and inventory tracking to organize daily shop operations efficiently.
+MotoFix currently relies on paper tickets to track 15 to 25 motorcycle repairs every day. Because everything is recorded manually on paper, customers keep calling to check repair progress, and the shop owner lacks clear visibility into which mechanic worked on a bike and which replacement parts were installed. The system needs to replace paper tracking with a structured job order workflow that covers intake, mechanic assignment, repair stages, parts and labor billing, status lookup, and daily shop reports.
 
 ### Roles
 | Role | What they can do |
 | --- | --- |
-| Customer | Submit repair and service requests, view estimated costs, and track real-time repair status. |
-| Mechanic | View assigned service tasks, update repair progress status, and log parts used for each job.|
+| Customer | Look up their own job orders by job order number and check current repair status. |
+| Mechanic | View job orders assigned to them, update repair status stages, and record parts used on those jobs. |
+| Owner | Create job orders, set labor charges, assign mechanics, manage core records/resources, and view daily income and jobs-per-mechanic reports. |
 
 ### Resources (my database tables)
 | Resource | Fields |
 | --- | --- |
-| users | id, name, email, password, role, phone, created_at|
-| service_requests | id, status, description, estimated_cost, created_at|
-| inventory_parts| id, part_name, stock_quantity, unit_price, status |
+| users | user_id, full_name, email, phone_number, password_hash, role , is_active, created_at|
+| Parts | part_id, part_name, unit_price, stock_qty|
+| Job Orders| job_order_id, job_order_number, customer_id , mechanic_id , plate_number, complaint, status_stage, labor_fee, parts_total, grand_total, created_at, completed_at |
+| Job Order Parts | job_order_part_id, job_order_id , part_id , quantity_used, unit_price_at_time, line_total|
 
 ### Key feature
-The system computes the total repair bill by automatically combining labor charges and the cost of installed parts while validating available stock quantities. This calculation and stock deduction must be validated in PHP to prevent invalid billing amounts or negative inventory levels if two mechanics log parts simultaneously.
+Automated repair billing with real-time job order status lookup: The system automatically calculates the total repair cost (grand_total) by combining recorded parts used (parts_total) and owner-set labor fees (labor_fee), while letting customers look up their motorcycle's live repair progress anytime using their unique job_order_number.
+
 ### Rules (who can do what)
-- Customers can only view and track their own service requests and cannot alter mechanic notes or prices.
-- Mechanics can update task statuses and assign inventory parts to jobs, but cannot modify customer account details.
-- Stock quantities for repair parts must automatically decrease in the database only when a mechanic completes a job status update.
+- Can view only their own job orders and check repair progress.
+- Can view only job orders assigned to them, update their repair status stages, and add/manage parts used on those assigned jobs.
+- Owner has full system access to create job orders, set labor prices, assign mechanics, manage users, manage the parts catalog, and view daily income and jobs-per-mechanic reports.
