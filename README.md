@@ -1,5 +1,5 @@
 
-## My system: MotoFix
+## My system: MotoFix: Repair Shop Job Orders
 
 | **Developer:** | Kyla Jane Suyo Piore (BSIT-3D) |
 
@@ -25,6 +25,6 @@ MotoFix currently relies on paper tickets to track 15 to 25 motorcycle repairs e
 Automated repair billing with real-time job order status lookup: The system automatically calculates the total repair cost (grand_total) by combining recorded parts used (parts_total) and owner-set labor fees (labor_fee), while letting customers look up their motorcycle's live repair progress anytime using their unique job_order_number.
 
 ### Rules (who can do what)
-- Can view only their own job orders and check repair progress.
-- Can view only job orders assigned to them, update their repair status stages, and add/manage parts used on those assigned jobs.
-- Owner has full system access to create job orders, set labor prices, assign mechanics, manage users, manage the parts catalog, and view daily income and jobs-per-mechanic reports.
+- Customer - can view only their own job orders and check repair progress.
+- Mechanic - Can view only job orders assigned to them, update their repair status stages, and add/manage parts used on those assigned jobs.
+- Owner - has full system access to create job orders, set labor prices, assign mechanics, manage users, manage the parts catalog, and view daily income and jobs-per-mechanic reports.
