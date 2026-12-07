@@ -4,7 +4,7 @@
 | **Developer:** | Kyla Jane Suyo Piore (BSIT-3D) |
 
 ### The problem in my own words
-MotoFix currently relies on paper tickets to track 15 to 25 motorcycle repairs every day. Because everything is recorded manually on paper, customers keep calling to check repair progress, and the shop owner lacks clear visibility into which mechanic worked on a bike and which replacement parts were installed. The system needs to replace paper tracking with a structured job order workflow that covers intake, mechanic assignment, repair stages, parts and labor billing, status lookup, and daily shop reports.
+MotoFix currently relies on paper tickets to track 15 to 25 motorcycle repairs per day. Because everything is recorded manually, customers frequently call to check on repair progress, and the shop owner lacks clear visibility into which mechanic worked on a bike and which replacement parts were installed. To solve this, the system will replace paper tracking with a structured job order workflow covering intake, mechanic assignment, repair stages, parts and labor billing, status lookup, and daily shop reports.
 
 ### Roles
 | Role | What they can do |
